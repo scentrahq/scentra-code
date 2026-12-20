@@ -16,8 +16,8 @@ export function resolveDesktopBaseDir(input: {
   readonly scentraHome: Option.Option<string>;
 }): string {
   return Option.getOrElse(normalizeConfiguredBaseDir(input.scentraHome), () =>
-    // Fork: a separate home so Scentra Code never shares ~/.scentra with Scentra Code.
-    input.joinPath(input.homeDirectory, ".scentra-code"),
+    // Kept apart from ~/.scentra (the CLI server's default home).
+    input.joinPath(input.homeDirectory, ".scentracode"),
   );
 }
 

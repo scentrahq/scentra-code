@@ -45,7 +45,7 @@ export const resolveUserDataPath = Effect.fn("desktop.userData.resolveUserDataPa
     }
     const names = input.isDevelopment
       ? { current: "scentracode-dev", legacy: "Scentra Code (Dev)" }
-      : { current: "scentra-code", legacy: "Scentra Code (Alpha)" };
+      : { current: "scentracode", legacy: "Scentra Code (Alpha)" };
     const destinationPath = path.join(input.appDataDirectory, names.current);
     const legacyPath = path.join(input.appDataDirectory, names.legacy);
     const inspect = (resourcePath: string) =>
