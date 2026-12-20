@@ -26,7 +26,7 @@ curl -fsSL https://scentrahq.github.io/scentra-code/install.sh | bash
 
 **Or download the app:** grab the `.dmg` for [Apple Silicon](https://github.com/scentrahq/scentra-code/releases/latest/download/Scentra-Code-arm64.dmg) or [Intel](https://github.com/scentrahq/scentra-code/releases/latest/download/Scentra-Code-x64.dmg), open it, and drag Scentra Code to Applications.
 
-> Builds are not notarized by Apple yet. If macOS says the app can't be opened, right-click Scentra Code in Applications and choose **Open** once. The install script above handles this for you.
+> Builds are not notarized by Apple yet. If macOS blocks the first launch, open System Settings → Privacy & Security and choose **Open Anyway**. The install script above handles this for you.
 
 ### Sign in to an agent
 

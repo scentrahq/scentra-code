@@ -13,7 +13,7 @@ set -euo pipefail
 
 APP_NAME="Scentra Code"
 RELEASES="https://github.com/scentrahq/scentra-code/releases/latest/download"
-DEST_DIR="/Applications"
+DEST_DIR="${SCENTRA_INSTALL_DIR:-/Applications}"
 DEST="${DEST_DIR}/${APP_NAME}.app"
 
 if [ -t 1 ]; then
@@ -130,8 +130,10 @@ MOUNT_DIR=""
 say "Clearing the download quarantine flag"
 as_root xattr -dr com.apple.quarantine "$DEST" 2>/dev/null || true
 
-say "Opening ${APP_NAME}"
-open "$DEST" || note "Open it from your Applications folder."
+if [ "${SCENTRA_NO_OPEN:-0}" != 1 ]; then
+  say "Opening ${APP_NAME}"
+  open "$DEST" || note "Open it from your Applications folder."
+fi
 
 printf '\n%s\n' "${GREEN}✓${RESET} ${BOLD}${APP_NAME} is installed${RESET} in ${DEST_DIR}."
 printf '%s\n\n' "  ${DIM}Pick an agent (Claude, Codex, …) inside the app to get started.${RESET}"
