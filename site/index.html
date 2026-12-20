@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Scentra Code: AI coding agents, side by side, on your Mac</title>
+    <meta
+      name="description"
+      content="Scentra Code is a free, open-source Mac app for running Claude, Codex and other AI coding agents side by side, with a thread and a git worktree per task and a Crew view that shows every agent as a teammate."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4f4f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#050505" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://scentrahq.github.io/scentra-code/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Scentra Code" />
+    <meta property="og:title" content="Scentra Code: AI coding agents, side by side" />
+    <meta
+      property="og:description"
+      content="A free, open-source Mac app for running Claude, Codex and other coding agents together, with a Crew view that shows every agent as a teammate."
+    />
+    <meta property="og:url" content="https://scentrahq.github.io/scentra-code/" />
+    <meta property="og:image" content="https://scentrahq.github.io/scentra-code/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Scentra Code: your coding agents, side by side." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Scentra Code: AI coding agents, side by side" />
+    <meta
+      name="twitter:description"
+      content="A free, open-source Mac app for running Claude, Codex and other coding agents together."
+    />
+    <meta name="twitter:image" content="https://scentrahq.github.io/scentra-code/og.png" />
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <!-- Icon set (Lucide-style strokes, as in the app) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-download" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M12 15V3" />
+          </g>
+        </symbol>
+        <symbol id="i-github" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"
+          />
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </g>
+        </symbol>
+        <symbol id="i-message" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+          </g>
+        </symbol>
+        <symbol id="i-review" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="18" cy="18" r="3" />
+            <circle cx="6" cy="6" r="3" />
+            <path d="M13 6h3a2 2 0 0 1 2 2v7" />
+            <path d="M6 9v12" />
+          </g>
+        </symbol>
+        <symbol id="i-users" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </g>
+        </symbol>
+        <symbol id="i-branch" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 3v12" />
+            <circle cx="18" cy="6" r="3" />
+            <circle cx="6" cy="18" r="3" />
+            <path d="M18 9a9 9 0 0 1-9 9" />
+          </g>
+        </symbol>
+        <symbol id="i-terminal" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m4 17 6-6-6-6" />
+            <path d="M12 19h8" />
+          </g>
+        </symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+            <path d="M2 12h20" />
+          </g>
+        </symbol>
+        <symbol id="i-diff" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+            <path d="M9 10h6" />
+            <path d="M12 13V7" />
+            <path d="M9 17h6" />
+          </g>
+        </symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5" />
+            <path d="M16 2v4" />
+            <path d="M8 2v4" />
+            <path d="M3 10h5" />
+            <path d="M17.5 17.5 16 16.3V14" />
+            <circle cx="16" cy="16" r="6" />
+          </g>
+        </symbol>
+        <symbol id="i-folder" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+            />
+          </g>
+        </symbol>
+        <symbol id="i-bot" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 8V4H8" />
+            <rect width="16" height="12" x="4" y="8" rx="2" />
+            <path d="M2 14h2" />
+            <path d="M20 14h2" />
+            <path d="M15 13v2" />
+            <path d="M9 13v2" />
+          </g>
+        </symbol>
+        <symbol id="i-pencil" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M21.17 6.81a1 1 0 0 0-3.98-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"
+            />
+          </g>
+        </symbol>
+        <symbol id="i-file" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+            <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+          </g>
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <path d="m9 12 2 2 4-4" />
+          </g>
+        </symbol>
+        <symbol id="i-up" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m5 12 7-7 7 7" />
+            <path d="M12 19V5" />
+          </g>
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12h14" />
+            <path d="M12 5v14" />
+          </g>
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect width="14" height="14" x="8" y="8" rx="2" />
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+          </g>
+        </symbol>
+        <symbol id="i-crown" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3l4.27-3.67a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.67a1 1 0 0 0 1.52-.3z"
+            />
+            <path d="M5 21h14" />
+          </g>
+        </symbol>
+        <symbol id="i-pointer" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            stroke="#fff"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+            d="M4.04 4.69a.5.5 0 0 1 .65-.65l16 6.5a.5.5 0 0 1-.06.95l-6.13 1.58a2 2 0 0 0-1.43 1.43l-1.58 6.13a.5.5 0 0 1-.95.06z"
+          />
+        </symbol>
+        <symbol id="i-sparkle" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"
+            />
+          </g>
+        </symbol>
+        <symbol id="i-faq" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 5v14" />
+            <path d="M5 12h14" />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href="./" aria-label="Scentra Code home">
+          <img class="brand-icon" src="assets/studio-icon-web.svg" alt="" width="28" height="28" />
+          <span>Scentra Code</span>
+        </a>
+        <nav class="head-nav" aria-label="Sections">
+          <a href="#features">Features</a>
+          <a href="#crew">Crew</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="head-end">
+          <a class="btn btn-ghost hide-sm" href="https://github.com/scentrahq/scentra-code">
+            <svg aria-hidden="true"><use href="#i-github" /></svg>GitHub
+          </a>
+          <a
+            class="btn btn-primary"
+            href="https://github.com/scentrahq/scentra-code/releases/latest/download/Scentra-Code-arm64.dmg"
+          >
+            <svg aria-hidden="true"><use href="#i-download" /></svg>Download
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============ Hero ============ -->
+      <section class="hero">
+        <div class="wrap">
+          <a class="pill" href="https://github.com/scentrahq/scentra-code">
+            <span class="pill-tag">Free</span>Open source, MIT licensed
+          </a>
+          <h1>Your coding agents, side by side.</h1>
+          <p class="hero-sub">
+            Scentra Code is a Mac app for running Claude, Codex and other AI coding agents together.
+            Every task gets its own thread and its own git worktree, and the Crew view shows each
+            agent as a teammate: a name, a job and what it's doing right now.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              class="btn btn-primary btn-lg"
+              href="https://github.com/scentrahq/scentra-code/releases/latest/download/Scentra-Code-arm64.dmg"
+            >
+              <svg aria-hidden="true"><use href="#i-download" /></svg>Download for Mac (Apple
+              Silicon)
+            </a>
+            <div class="row">
+              <a
+                class="alt-link"
+                href="https://github.com/scentrahq/scentra-code/releases/latest/download/Scentra-Code-x64.dmg"
+                >Intel Mac</a
+              >
+              <span class="meta-note">macOS 13 or later · free · no account needed</span>
+            </div>
+            <div class="cmd" role="group" aria-label="Install from the terminal">
+              <code
+                ><span class="dim">$ </span>curl -fsSL
+                https://scentrahq.github.io/scentra-code/install.sh | bash</code
+              >
+              <button
+                class="btn copy-btn"
+                type="button"
+                data-copy="curl -fsSL https://scentrahq.github.io/scentra-code/install.sh | bash"
+                aria-label="Copy install command"
+              >
+                <svg aria-hidden="true"><use href="#i-copy" /></svg><span>Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- App window mock -->
+          <div class="stage">
+            <div
+              class="win"
+              role="img"
+              aria-label="The Scentra Code window: projects and threads in a sidebar, an agent's chat with a code change in the middle, and the crew of agents on the right."
+            >
+              <aside class="win-side">
+                <div class="lights"><i></i><i></i><i></i></div>
+                <div class="m-search">
+                  <svg><use href="#i-search" /></svg>Search<kbd>⌘K</kbd>
+                </div>
+                <div class="m-tiles">
+                  <div class="m-tile" data-active>
+                    <svg><use href="#i-message" /></svg>Messages<span class="m-badge">2</span>
+                  </div>
+                  <div class="m-tile">
+                    <svg><use href="#i-review" /></svg>Review
+                  </div>
+                  <div class="m-tile">
+                    <svg><use href="#i-users" /></svg>Crew
+                  </div>
+                </div>
+                <div class="m-group">
+                  <div class="m-proj">
+                    <span class="m-mono" style="background: #4a6cf2">A</span>acme-web
+                  </div>
+                  <div class="m-row" data-active data-status="working">
+                    <span class="av ava sm" data-ava="invader teal"></span
+                    ><span class="t">Fix checkout bug</span><span class="ago">now</span>
+                  </div>
+                  <div class="m-row" data-status="input">
+                    <span class="av ava sm" data-ava="dino lime"></span
+                    ><span class="t">Upgrade to React 19</span><span class="ago">4m</span>
+                  </div>
+                  <div class="m-row" data-status="done">
+                    <span class="av ava sm" data-ava="ghost white"></span
+                    ><span class="t">Add dark mode toggle</span><span class="ago">18m</span>
+                  </div>
+                </div>
+                <div class="m-group">
+                  <div class="m-proj">
+                    <span class="m-mono" style="background: #00a85b">A</span>acme-api
+                  </div>
+                  <div class="m-row" data-status="working">
+                    <span class="av ava sm" data-ava="kingslime blue"></span
+                    ><span class="t">Rate-limit login endpoint</span><span class="ago">now</span>
+                  </div>
+                  <div class="m-row">
+                    <span class="av ava sm" data-ava="chick yellow"></span
+                    ><span class="t">Invoice PDF export</span><span class="ago">2d</span>
+                  </div>
+                </div>
+                <div class="m-group">
+                  <div class="m-proj">
+                    <span class="m-mono" style="background: #6d5cf0">D</span>docs-site
+                  </div>
+                  <div class="m-row">
+                    <span class="av ava sm" data-ava="cat pink"></span
+                    ><span class="t">Write the setup guide</span><span class="ago">3d</span>
+                  </div>
+                </div>
+                <div class="m-side-foot">
+                  <svg><use href="#i-plus" /></svg>New thread<span
+                    style="margin-left: auto"
+                    class="mono"
+                    >⌘N</span
+                  >
+                </div>
+              </aside>
+
+              <div class="win-main">
+                <div class="m-head">
+                  <div class="lights"><i></i><i></i><i></i></div>
+                  <span class="m-title">Fix checkout bug</span>
+                  <span class="m-chip green"
+                    ><svg><use href="#i-branch" /></svg>fix/checkout-total</span
+                  >
+                  <div class="m-head-end">
+                    <span class="m-icon-btn"
+                      ><svg><use href="#i-terminal" /></svg
+                    ></span>
+                    <span class="m-icon-btn" data-active
+                      ><svg><use href="#i-diff" /></svg
+                    ></span>
+                    <span class="m-icon-btn"
+                      ><svg><use href="#i-globe" /></svg
+                    ></span>
+                  </div>
+                </div>
+                <div class="m-body">
+                  <div class="m-chat">
+                    <div class="m-user">
+                      The cart total is off by a cent when a discount code is applied. Can you find
+                      it and fix it?
+                    </div>
+                    <div class="m-ai">
+                      <div class="m-tool">
+                        <svg><use href="#i-file" /></svg>Read
+                        <span class="path">src/cart/total.ts</span>
+                      </div>
+                      <p>
+                        Found it. The discount was rounded before tax was added, so some totals
+                        drifted by a cent. Rounding once, at the end, fixes it.
+                      </p>
+                      <div class="m-diff">
+                        <div class="m-diff-head">
+                          <svg width="14" height="14"><use href="#i-pencil" /></svg
+                          ><span class="mono" style="font-size: 11.5px; color: var(--fg)"
+                            >src/cart/total.ts</span
+                          ><span class="add" style="margin-left: auto">+2</span
+                          ><span class="del">−2</span>
+                        </div>
+                        <pre><span class="ln d">- const discounted = round(subtotal * (1 - discount));</span><span class="ln d">- return discounted + tax(discounted);</span><span class="ln a">+ const discounted = subtotal * (1 - discount);</span><span class="ln a">+ return round(discounted + tax(discounted));</span></pre>
+                      </div>
+                      <div class="m-tool">
+                        <svg><use href="#i-terminal" /></svg>Ran
+                        <span class="path">pnpm test cart</span><span class="add">24 passed</span>
+                      </div>
+                    </div>
+                    <div class="m-composer">
+                      <span class="ph">Ask for a follow-up…</span>
+                      <div class="m-comp-bar">
+                        <span class="m-chip"
+                          ><svg><use href="#i-plus" /></svg
+                        ></span>
+                        <span class="m-chip"
+                          ><svg><use href="#i-sparkle" /></svg>Claude</span
+                        >
+                        <span class="m-chip"
+                          ><svg><use href="#i-branch" /></svg>Worktree</span
+                        >
+                        <span class="m-send"
+                          ><svg><use href="#i-up" /></svg
+                        ></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <aside class="m-crew" aria-hidden="true">
+                    <div class="m-crew-head"><span>Crew</span><span>5 teammates</span></div>
+                    <div class="mate">
+                      <span data-ava="kingslime blue crown" data-status="working"></span
+                      ><span class="mate-txt"
+                        ><span class="mate-name"
+                          >Nova <span class="status" data-status="working">Working</span></span
+                        ><span class="mate-job">Lead Engineer · Captain</span></span
+                      >
+                    </div>
+                    <div class="mate">
+                      <span data-ava="invader teal hammer" data-status="working"></span
+                      ><span class="mate-txt"
+                        ><span class="mate-name"
+                          >Remy <span class="status" data-status="working">Working</span></span
+                        ><span class="mate-job">Frontend Engineer</span></span
+                      >
+                    </div>
+                    <div class="mate">
+                      <span data-ava="dino lime box" data-status="input"></span
+                      ><span class="mate-txt"
+                        ><span class="mate-name"
+                          >Rex <span class="status" data-status="input">Needs you</span></span
+                        ><span class="mate-job">Upgrade Engineer</span></span
+                      >
+                    </div>
+                    <div class="mate">
+                      <span data-ava="ghost white check" data-status="done"></span
+                      ><span class="mate-txt"
+                        ><span class="mate-name"
+                          >Ivy <span class="status" data-status="done">Done</span></span
+                        ><span class="mate-job">Code Reviewer</span></span
+                      >
+                    </div>
+                    <div class="mate">
+                      <span data-ava="chick yellow page"></span
+                      ><span class="mate-txt"
+                        ><span class="mate-name">Juno</span
+                        ><span class="mate-job">Docs Writer</span></span
+                      >
+                    </div>
+                  </aside>
+                </div>
+              </div>
+            </div>
+
+            <div class="crew-strip" aria-hidden="true">
+              <div class="mate">
+                <span data-ava="kingslime blue crown" data-status="working"></span
+                ><span class="mate-txt"
+                  ><span class="mate-name"
+                    >Nova <span class="status" data-status="working">Working</span></span
+                  ><span class="mate-job">Lead Engineer · Captain</span></span
+                >
+              </div>
+              <div class="mate">
+                <span data-ava="dino lime box" data-status="input"></span
+                ><span class="mate-txt"
+                  ><span class="mate-name"
+                    >Rex <span class="status" data-status="input">Needs you</span></span
+                  ><span class="mate-job">Upgrade Engineer</span></span
+                >
+              </div>
+              <div class="mate">
+                <span data-ava="ghost white check" data-status="done"></span
+                ><span class="mate-txt"
+                  ><span class="mate-name"
+                    >Ivy <span class="status" data-status="done">Done</span></span
+                  ><span class="mate-job">Code Reviewer</span></span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Features ============ -->
+      <section class="block" id="features">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="eyebrow">What's inside</div>
+            <h2>One window for all of your agents' work.</h2>
+            <p>
+              Start a task, hand it to an agent, and keep going on the next one. Everything they do
+              stays in its own thread, on its own branch, where you can read it, test it and review
+              it.
+            </p>
+          </div>
+
+          <div class="grid">
+            <article class="card">
+              <span class="card-ico"
+                ><svg><use href="#i-bot" /></svg
+              ></span>
+              <h3>Every agent in one app</h3>
+              <p>
+                Run Claude, Codex, Cursor, OpenCode and other coding agents from the same window,
+                and pick the agent and model for each thread.
+              </p>
+              <div class="art">
+                <div class="prov">
+                  <span style="--c: #d97757"><i></i>Claude</span>
+                  <span style="--c: #10a37f"><i></i>Codex</span>
+                  <span style="--c: #8f8f96"><i></i>Cursor</span>
+                  <span style="--c: #4a6cf2"><i></i>OpenCode</span>
+                  <span style="--c: #6d5cf0"><i></i>Kiro</span>
+                  <span style="--c: var(--fg-3)"><i></i>and more</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <span class="card-ico"
+                ><svg><use href="#i-folder" /></svg
+              ></span>
+              <h3>A thread for every task</h3>
+              <p>
+                Threads are grouped by project in the sidebar, each with a status you can see at a
+                glance: working, done, or waiting on you.
+              </p>
+              <div class="art">
+                <div class="m-row" data-status="working" style="background: var(--surface)">
+                  <span class="t">Fix checkout bug</span
+                  ><span class="status" data-status="working">Working</span>
+                </div>
+                <div class="m-row" data-status="input">
+                  <span class="t">Upgrade to React 19</span
+                  ><span class="status" data-status="input">Needs you</span>
+                </div>
+                <div class="m-row" data-status="done">
+                  <span class="t">Add dark mode toggle</span
+                  ><span class="status" data-status="done">Done</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <span class="card-ico"
+                ><svg><use href="#i-branch" /></svg
+              ></span>
+              <h3>Git worktrees built in</h3>
+              <p>
+                A thread can run in its own git worktree on its own branch, so agents working in
+                parallel don't trip over each other or your checkout.
+              </p>
+              <div class="art">
+                <div class="tree">
+                  <b>acme-web/</b> <span class="g">main</span> ├─ worktrees/ │ ├─
+                  <b>checkout-total</b> <span class="g">fix/checkout-total</span> │ └─
+                  <b>react-19</b> <span class="g">chore/react-19</span> └─ …
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <span class="card-ico"
+                ><svg><use href="#i-globe" /></svg
+              ></span>
+              <h3>A browser right next to the chat</h3>
+              <p>
+                Preview your app in a browser panel inside the window. Agents can open pages and
+                click through them while you watch.
+              </p>
+              <div class="art brw">
+                <div class="brw-bar"><span class="url">localhost:5173/checkout</span></div>
+                <div class="brw-page">
+                  <div class="bar" style="width: 46%"></div>
+                  <div class="bar" style="width: 82%"></div>
+                  <div class="bar" style="width: 64%"></div>
+                  <div class="cta"></div>
+                  <svg class="brw-cursor" aria-hidden="true"><use href="#i-pointer" /></svg>
+                  <span class="brw-cursor-tag">Remy</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <span class="card-ico"
+                ><svg><use href="#i-terminal" /></svg
+              ></span>
+              <h3>A terminal in every thread</h3>
+              <p>
+                Open a terminal drawer under any thread, already in that thread's folder, to run the
+                app or the tests yourself.
+              </p>
+              <div class="art term">
+                <span class="p">~/acme-web/worktrees/checkout-total</span>
+                <span class="d">$</span> pnpm dev
+                <span class="d"> ready on</span> http://localhost:5173 <span class="d">$</span> █
+              </div>
+            </article>
+
+            <article class="card">
+              <span class="card-ico"
+                ><svg><use href="#i-diff" /></svg
+              ></span>
+              <h3>Diffs you can comment on</h3>
+              <p>
+                See every change an agent made as a diff, leave a comment on the lines you want
+                changed, and work with pull requests without leaving the app.
+              </p>
+              <div class="art" style="padding: 0">
+                <div class="m-diff" style="border: 0; border-radius: 0">
+                  <pre><span class="ln">  export function total(cart) {</span><span class="ln d">-   return discounted + tax(discounted);</span><span class="ln a">+   return round(discounted + tax(discounted));</span><span class="ln">  }</span></pre>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Crew ============ -->
+      <section class="block" id="crew" style="padding-top: 0">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="eyebrow">Crew</div>
+            <h2>Your agents, as a team you can message.</h2>
+            <p>
+              The Crew view turns a list of threads into a team page. Each agent gets a first name,
+              a job title and its own pixel avatar, so you always know who is doing what.
+            </p>
+          </div>
+
+          <div class="crew-show">
+            <div class="card">
+              <div class="roster">
+                <div class="who">
+                  <span class="lg" data-ava="kingslime blue crown" data-status="working"></span
+                  ><b>Nova</b><small>Lead Engineer</small
+                  ><span class="status" data-status="working">Working</span>
+                </div>
+                <div class="who">
+                  <span class="lg" data-ava="invader teal hammer" data-status="working"></span
+                  ><b>Remy</b><small>Frontend Engineer</small
+                  ><span class="status" data-status="working">Working</span>
+                </div>
+                <div class="who">
+                  <span class="lg" data-ava="ghost white check" data-status="done"></span><b>Ivy</b
+                  ><small>Code Reviewer</small><span class="status" data-status="done">Done</span>
+                </div>
+                <div class="who">
+                  <span class="lg" data-ava="dino lime box" data-status="input"></span><b>Rex</b
+                  ><small>Upgrade Engineer</small
+                  ><span class="status" data-status="input">Needs you</span>
+                </div>
+                <div class="who">
+                  <span class="lg" data-ava="robot steel chart"></span><b>Kai</b
+                  ><small>Performance Engineer</small
+                  ><span class="status" data-status="idle" style="--rail: var(--fg-3)">Idle</span>
+                </div>
+                <div class="who">
+                  <span class="lg" data-ava="chick yellow page"></span><b>Juno</b
+                  ><small>Docs Writer</small
+                  ><span class="status" data-status="idle" style="--rail: var(--fg-3)">Idle</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="justify-content: center">
+              <ul class="points">
+                <li>
+                  <span class="card-ico"
+                    ><svg><use href="#i-users" /></svg
+                  ></span>
+                  <div>
+                    <h3>See the whole team at once</h3>
+                    <p>
+                      Every avatar is ringed in its status colour: blue while it works, purple when
+                      it needs you, green when it's done, red if something failed.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <span class="card-ico"
+                    ><svg><use href="#i-crown" /></svg
+                  ></span>
+                  <div>
+                    <h3>A captain and a crew</h3>
+                    <p>
+                      Let one agent lead. It sends orders to the others, and their reports come back
+                      to it, so you can follow the whole chain.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <span class="card-ico"
+                    ><svg><use href="#i-calendar" /></svg
+                  ></span>
+                  <div>
+                    <h3>Work on a schedule</h3>
+                    <p>
+                      Give an agent a schedule (every day, on weekdays, or every few hours) and it
+                      runs on its own. Run it now, edit it or pause it any time.
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Open source ============ -->
+      <section class="block" style="padding-top: 0">
+        <div class="wrap">
+          <div class="oss">
+            <div>
+              <div class="eyebrow">Free and open source</div>
+              <h2 style="margin-top: 10px">MIT licensed. Read it, fork it, change it.</h2>
+              <p>
+                Scentra Code is free to download and use, and all of its code is on GitHub under the
+                MIT license. There is no account to create.
+              </p>
+            </div>
+            <div class="row">
+              <a class="btn btn-lg" href="https://github.com/scentrahq/scentra-code"
+                ><svg aria-hidden="true"><use href="#i-github" /></svg>View on GitHub</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section class="block" id="faq" style="padding-top: 0">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="eyebrow">FAQ</div>
+            <h2>Questions</h2>
+          </div>
+          <div class="faq">
+            <details open>
+              <summary>
+                What do I need to run it?<svg aria-hidden="true"><use href="#i-faq" /></svg>
+              </summary>
+              <div class="ans">
+                <p>
+                  A Mac running macOS 13 (Ventura) or later. Download the Apple Silicon build for
+                  M-series Macs, or the Intel build for older Macs. Not sure which you have? Open
+                  the Apple menu and choose About This Mac: "Chip: Apple M…" means Apple Silicon.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>
+                Do I need my own AI subscription?<svg aria-hidden="true"><use href="#i-faq" /></svg>
+              </summary>
+              <div class="ans">
+                <p>
+                  Yes. Scentra Code doesn't sell AI usage. Each agent runs on your own account with
+                  its provider, for example a Claude plan or a ChatGPT plan for Codex, or a
+                  command-line agent you already have installed. The app helps you sign in or
+                  install the agent the first time you pick it.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>
+                macOS warns me when I first open the app. What do I do?<svg aria-hidden="true">
+                  <use href="#i-faq" />
+                </svg>
+              </summary>
+              <div class="ans">
+                <p>
+                  Scentra Code is downloaded from GitHub rather than the Mac App Store. If macOS
+                  says it can't check the app when you open it the first time, right-click (or
+                  Control-click) Scentra Code in your Applications folder and choose
+                  <strong>Open</strong>, then confirm. On macOS 15 (Sequoia) and later, open System
+                  Settings &rsaquo; Privacy &amp; Security instead, scroll down and click
+                  <strong>Open Anyway</strong> next to Scentra Code. You only need to do this once.
+                </p>
+                <p>The install command below takes care of this for you.</p>
+              </div>
+            </details>
+            <details>
+              <summary>
+                What does the install command do?<svg aria-hidden="true"><use href="#i-faq" /></svg>
+              </summary>
+              <div class="ans">
+                <p>
+                  <code>curl -fsSL https://scentrahq.github.io/scentra-code/install.sh | bash</code>
+                  checks whether your Mac is Apple Silicon or Intel, downloads the matching disk
+                  image from the latest GitHub release, copies Scentra Code into your Applications
+                  folder (quitting and replacing an older copy), clears the download flag macOS puts
+                  on it, and opens the app. You can <a href="install.sh">read the script</a> before
+                  running it.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>
+                Is it really free?<svg aria-hidden="true"><use href="#i-faq" /></svg>
+              </summary>
+              <div class="ans">
+                <p>
+                  Yes. The app is free and open source under the MIT license. You only pay your AI
+                  provider for the agents you use, the same as you would without Scentra Code.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>
+                How do I get in touch?<svg aria-hidden="true"><use href="#i-faq" /></svg>
+              </summary>
+              <div class="ans">
+                <p>
+                  For bugs and feature ideas, open an issue on
+                  <a href="https://github.com/scentrahq/scentra-code/issues">GitHub</a>. For
+                  anything else, email <a href="mailto:business@scentra.io">business@scentra.io</a>.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Final CTA ============ -->
+      <section class="final">
+        <div class="wrap">
+          <img
+            class="app-icon"
+            src="assets/app-icon-512.png"
+            alt="Scentra Code app icon"
+            width="96"
+            height="96"
+          />
+          <h2>Put your agents to work.</h2>
+          <p>Free for Mac. Bring your own Claude, Codex or other agent account.</p>
+          <div class="row">
+            <a
+              class="btn btn-primary btn-lg"
+              href="https://github.com/scentrahq/scentra-code/releases/latest/download/Scentra-Code-arm64.dmg"
+              ><svg aria-hidden="true"><use href="#i-download" /></svg>Download for Mac (Apple
+              Silicon)</a
+            >
+            <a
+              class="alt-link"
+              href="https://github.com/scentrahq/scentra-code/releases/latest/download/Scentra-Code-x64.dmg"
+              >Intel Mac</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div>
+          <div>© 2026 Scentra LLC</div>
+        </div>
+        <nav aria-label="Footer">
+          <a href="https://scentra.io">scentra.io</a>
+          <a href="https://github.com/scentrahq/scentra-code">GitHub</a>
+          <a href="https://github.com/scentrahq/scentra-code/releases">Releases</a>
+          <a href="mailto:business@scentra.io">business@scentra.io</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="assets/site.js"></script>
+  </body>
+</html>

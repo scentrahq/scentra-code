@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "ARK85ZXQ4Z.com.scentra.scentracode",
+          "ARK85ZXQ4Z.com.scentra.scentracode.preview",
+          "ARK85ZXQ4Z.com.scentra.scentracode.dev"
+        ],
+        "components": [{ "/": "/threads/*" }]
+      }
+    ]
+  }
+}

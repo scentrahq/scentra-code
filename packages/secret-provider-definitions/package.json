@@ -1,0 +1,15 @@
+{
+  "name": "@scentra/secret-provider-definitions",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./registry": {
+      "types": "./src/registry.ts",
+      "import": "./src/registry.ts"
+    }
+  },
+  "dependencies": {
+    "@scentra/secret-provider-core": "workspace:*",
+    "@scentra/secret-provider-onepassword": "workspace:*"
+  }
+}

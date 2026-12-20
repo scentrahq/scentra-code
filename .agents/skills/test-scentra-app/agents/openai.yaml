@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scentra App Testing"
+  short_description: "Test web and desktop in Scentra's Browser panel"
+  default_prompt: "Use $test-scentra-app to verify the affected web or desktop flow through Scentra's Browser panel."

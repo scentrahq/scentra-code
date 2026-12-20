@@ -1,0 +1,22 @@
+{
+  "name": "@scentra/source-control-definitions",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./registry": {
+      "types": "./src/registry.ts",
+      "import": "./src/registry.ts"
+    }
+  },
+  "dependencies": {
+    "@scentra/source-control-azure-devops": "workspace:*",
+    "@scentra/source-control-bitbucket": "workspace:*",
+    "@scentra/source-control-core": "workspace:*",
+    "@scentra/source-control-cursor-origin": "workspace:*",
+    "@scentra/source-control-forgejo": "workspace:*",
+    "@scentra/source-control-gitcafe": "workspace:*",
+    "@scentra/source-control-github": "workspace:*",
+    "@scentra/source-control-gitlab": "workspace:*",
+    "@scentra/source-control-tanstack-source": "workspace:*"
+  }
+}

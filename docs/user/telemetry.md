@@ -1,0 +1,31 @@
+# Product usage data and diagnostics
+
+Scentra Code does not send product usage data anywhere by default. There is no built-in analytics endpoint.
+
+## Opting in
+
+If you run your own PostHog-compatible collector, you can turn usage events on by setting `SCENTRA_CODE_TELEMETRY_ENABLED=true`, `SCENTRA_CODE_TELEMETRY_HOST` and `SCENTRA_CODE_TELEMETRY_KEY` before starting the app or server. Events contain provider, model name, reasoning effort, permission mode, turn outcome, duration and token counts, under a hashed random install ID. Prompts, responses, file contents and credentials are never included. `DO_NOT_TRACK=1` always turns it off, and administrators can set `"telemetry": false` in [managed policy](./managed-policy.md#other-capabilities).
+
+## Relay connection diagnostics
+
+Scentra Connect sends connection timings, request paths, environment/thread IDs, and error types (no addresses, logs, or stack frames) to Axiom. Disabled by the server telemetry opt-outs above or by `SCENTRA_CODE_OTEL_SDK_DISABLED` / `OTEL_SDK_DISABLED`.
+
+## Agent feedback
+
+Optional tool for agents to report Scentra Code bugs or missing capabilities. Configure in **Settings → Labs → Agent feedback**:
+
+- **Off** (default): Feedback tools and `scentra feedback` are disabled.
+- **When I ask**: Agents submit a report only when you ask, shown as an interactive approval card before anything leaves your machine.
+- **Automatic** also lets agents report Scentra Code problems on their own. These reports can include the problem kind, tool or command name, error code, provider, and model. They exclude report and conversation text. This mode enables `scentra feedback` CLI reporting (up to 10 reports per hour).
+
+Approval cards show exact payloads (expected/actual/workaround, turn outline with no text, and optional **Include the conversation** up to 16 KB). File paths, usernames, hostnames, git remotes, and secret-like strings are scrubbed before saving, and reports use one-off random IDs. Inspect local reports with `scentra feedback list [--json]`.
+
+## Agent activity for mobile notifications
+
+**Settings → Sharing & access → Publish agent activity** sends project/thread titles, model names, and turn status to the Scentra Connect relay for mobile notifications. This is independent of telemetry—turn it off directly on the host if you don't want it.
+
+## Export diagnostics to your own OpenTelemetry receiver
+
+Open **Settings → Maintenance → Diagnostics** (per environment) and enter OTLP HTTP endpoints (e.g. `http://localhost:4318/v1/traces`), save, and restart the server. Use **Test** to verify connectivity.
+
+`SCENTRA_CODE_OTLP_*_URL` and standard `OTEL_EXPORTER_OTLP_*` env vars override saved settings (use `SCENTRA_CODE_OTLP_HEADERS` / `SCENTRA_CODE_OTLP_PROTOCOL=http/protobuf` or the standard `OTEL_EXPORTER_OTLP_*` equivalents for auth and protobuf). Saved endpoints are sent without headers (neither `SCENTRA_CODE_OTLP_HEADERS` nor `OTEL_EXPORTER_OTLP_*HEADERS`). For a collector that needs auth headers, set its endpoint with `SCENTRA_CODE_OTLP_*_URL` plus `SCENTRA_CODE_OTLP_HEADERS`, or with `OTEL_EXPORTER_OTLP_ENDPOINT` / `OTEL_EXPORTER_OTLP_<SIGNAL>_ENDPOINT` plus the matching `OTEL_EXPORTER_OTLP_[<SIGNAL>_]HEADERS`.

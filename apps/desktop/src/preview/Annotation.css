@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--scentra-font-sans);
+  --font-mono: var(--scentra-font-mono);
+  --color-background: var(--scentra-background);
+  --color-foreground: var(--scentra-foreground);
+  --color-popover: var(--scentra-popover);
+  --color-popover-foreground: var(--scentra-popover-foreground);
+  --color-primary: var(--scentra-primary);
+  --color-primary-foreground: var(--scentra-primary-foreground);
+  --color-muted: var(--scentra-muted);
+  --color-muted-foreground: var(--scentra-muted-foreground);
+  --color-accent: var(--scentra-accent);
+  --color-accent-foreground: var(--scentra-accent-foreground);
+  --color-border: var(--scentra-border);
+  --color-input: var(--scentra-input);
+  --color-ring: var(--scentra-ring);
+  --radius-sm: calc(var(--scentra-radius) - 4px);
+  --radius-md: calc(var(--scentra-radius) - 2px);
+  --radius-lg: var(--scentra-radius);
+  --radius-xl: calc(var(--scentra-radius) + 4px);
+  --radius-2xl: calc(var(--scentra-radius) + 8px);
+}
+
+:host {
+  --scentra-font-sans:
+    "DM Sans Variable", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
+    sans-serif;
+  --scentra-font-mono:
+    "SF Mono", "SFMono-Regular", "JetBrains Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  --scentra-radius: 0.625rem;
+  --scentra-background: white;
+  --scentra-foreground: oklch(0.269 0 0);
+  --scentra-popover: white;
+  --scentra-popover-foreground: oklch(0.269 0 0);
+  --scentra-primary: oklch(0.488 0.217 264);
+  --scentra-primary-foreground: white;
+  --scentra-destructive: oklch(0.577 0.245 27.325);
+  --scentra-muted: rgb(0 0 0 / 4%);
+  --scentra-muted-foreground: oklch(0.556 0 0);
+  --scentra-accent: rgb(0 0 0 / 4%);
+  --scentra-accent-foreground: oklch(0.269 0 0);
+  --scentra-border: rgb(0 0 0 / 8%);
+  --scentra-input: rgb(0 0 0 / 10%);
+  --scentra-ring: oklch(0.488 0.217 264);
+  color: var(--scentra-foreground);
+  font-family: var(--scentra-font-sans);
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--scentra-border);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--scentra-ring) 72%, transparent);
+  outline-offset: -2px;
+}
+
+/* Utility display classes must not override the native hidden state. */
+[hidden] {
+  display: none !important;
+}

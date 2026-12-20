@@ -1,0 +1,39 @@
+name: Publish release
+
+# Publishes a release from installers uploaded to a draft "staging" release,
+# so the public release is created by the Scentra Code release bot.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, for example v0.1.17"
+        required: true
+      staging_tag:
+        description: "Tag of the draft release holding the installers"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Download installers from the draft
+        run: |
+          mkdir dist
+          gh release download "${{ inputs.staging_tag }}" --dir dist
+          ls -la dist
+      - name: Create the release
+        run: |
+          notes="$(gh release view "${{ inputs.staging_tag }}" --json body --jq .body)"
+          gh release create "${{ inputs.tag }}" dist/* \
+            --target main \
+            --title "Scentra Code ${{ inputs.tag }}" \
+            --notes "$notes" \
+            --latest
+      - name: Remove the draft
+        run: gh release delete "${{ inputs.staging_tag }}" --yes --cleanup-tag || true
